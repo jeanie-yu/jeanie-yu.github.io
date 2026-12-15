@@ -920,6 +920,28 @@ body.home .about-note textarea {
     font: inherit;
     line-height: 1.3;
 }
+/* email row on top of the note box: required, so Jeanie can write back */
+body.home .about-note-email {
+    display: block;
+    border: 1px solid white;
+    border-bottom: 0;
+}
+body.home .about-note-email input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: white;
+    caret-color: white;
+    font: inherit;
+    line-height: 1.3;
+}
+body.home .about-note-email input::placeholder { color: rgba(255, 255, 255, 0.55); opacity: 1; }
+body.home .about-note-email input.is-missing::placeholder { color: white; }
+body.home .about-note-email:has(input.is-missing) { box-shadow: inset 3px 0 0 white; }
 /* "Leave me a note!" with a blinking typing cursor, shown until someone starts typing */
 body.home .about-note-hint {
     position: absolute;

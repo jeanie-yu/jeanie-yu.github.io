@@ -135,6 +135,7 @@
         const form = document.querySelector('.about-note');
         if (!form) return;
         const box = form.querySelector('textarea');
+        const email = form.querySelector('input[name="email"]');
         const send = form.querySelector('.about-note-send');
         const status = form.querySelector('.about-note-status');
         const TO = 'jeanie920319@gmail.com';
@@ -145,13 +146,20 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             const note = box.value.trim();
+            const from = email.value.trim();
+            if (!from || !email.checkValidity()) {
+                email.classList.add('is-missing');
+                show(from ? 'please check your email' : 'add your email first');
+                email.focus();
+                return;
+            }
             if (!note) { box.focus(); return; }
             send.disabled = true;
             show('sending…');
             fetch('https://formsubmit.co/ajax/' + TO, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ message: note, _subject: SUBJECT, _template: 'box', _captcha: 'false' })
+                body: JSON.stringify({ email: from, message: note, _replyto: from, _subject: SUBJECT, _template: 'box', _captcha: 'false' })
             })
             .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
             .then(function (res) {
@@ -161,7 +169,7 @@
             })
             .catch(function () {
                 show('couldn’t send — opening your email instead');
-                window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(note);
+                window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(note + '\n\nFrom: ' + from);
             })
             .finally(function () { send.disabled = false; });
         });
@@ -170,6 +178,11 @@
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
         });
         box.addEventListener('input', function () { if (status.textContent) show(''); });
+        email.addEventListener('input', function () { email.classList.remove('is-missing'); if (status.textContent) show(''); });
+        // Enter in the email row jumps down to the note
+        email.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); box.focus(); }
+        });
     })();
     </script>
 </body>
