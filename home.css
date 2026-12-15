@@ -1030,4 +1030,20 @@ body.home .archive-container .card video.air-cover {
     margin: 0 auto;
 }
 
-/* The Analects of Confucius cover: 5% larger than the oth
+/* The Analects of Confucius cover: 5% larger than the other floating covers, still centred */
+body.home .archive-container .card img.analects-cover {
+    width: 90.3%;          /* was 86% */
+    max-width: none;
+    height: auto;
+}
+
+/* Wayfinding — Providence Ferry Terminal cover: 5% larger, still centred */
+body.home .archive-container .card img.wayfinding-cover { height: 84%; }   /* was 80% */
+
+/* An Interview with Nancy Skolos cover: 3% larger, still centred */
+body.home .archive-container .card img.nancy-cover { width: 88.6%; max-width: none; height: auto; }   /* was 86% wide */
+
+/* if / then / else cover: book video shown 30% larger, centred and cropped by its square */
+body.home .archive-container .card video.ite-cover {
+    transform: scale(1.3);
+}
