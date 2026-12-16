@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About — Jeanie Yu</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="home.css?v=7">
+    <link rel="stylesheet" href="home.css?v=9">
     <link rel="icon" href="projects/star.png" type="image/x-icon"/>
 </head>
 
@@ -152,7 +152,7 @@
             const from = email.value.trim();
             if (!from || !email.checkValidity()) {
                 email.classList.add('is-missing');
-                show(from ? 'please check your email' : 'add your email first');
+                show(from ? 'hmm, that email looks a little off' : 'add your email so I can get back to you');
                 email.focus();
                 return;
             }

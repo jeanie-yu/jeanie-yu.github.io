@@ -941,7 +941,18 @@ body.home .about-note-email input {
 }
 body.home .about-note-email input::placeholder { color: rgba(255, 255, 255, 0.55); opacity: 1; }
 body.home .about-note-email input.is-missing::placeholder { color: white; }
-body.home .about-note-email:has(input.is-missing) { box-shadow: inset 3px 0 0 white; }
+/* browser autofill: keep the black box and white text, same as typing it by hand */
+body.home .about-note-email input:-webkit-autofill,
+body.home .about-note-email input:-webkit-autofill:hover,
+body.home .about-note-email input:-webkit-autofill:focus,
+body.home .about-note-email input:autofill {
+    -webkit-box-shadow: 0 0 0 1000px black inset;
+    box-shadow: 0 0 0 1000px black inset;
+    -webkit-text-fill-color: white;
+    caret-color: white;
+    font: inherit;
+    transition: background-color 9999s ease-in-out 0s;
+}
 /* "Leave me a note!" with a blinking typing cursor, shown until someone starts typing */
 body.home .about-note-hint {
     position: absolute;
