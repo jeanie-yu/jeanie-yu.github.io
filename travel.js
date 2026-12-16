@@ -2,7 +2,7 @@
    - Keeps moving on its own (upward by default, like scrolling down a page), never stops on hover.
    - Scrolling flips the direction: scroll down → strip runs upward,
      scroll up → strip runs downward. Each scroll also gives it a short push.
-   - On phones it is a steady sideways carousel, always moving left to right.
+   - On phones it is a steady sideways carousel, always moving right to left.
    - Photos are shuffled into a random order on every visit,
      then copied once so the loop is seamless. */
 (function () {
@@ -63,7 +63,7 @@
         const sideways = phone.matches;
         const half = (sideways ? track.scrollWidth : track.scrollHeight) / 2;
         if (half > 0) {
-            if (sideways) { push = 0; direction = 1; }   // phones: steady left-to-right carousel
+            if (sideways) { push = 0; direction = -1; }  // phones: steady right-to-left carousel
             offset += (direction * SPEED + push) * dt;
             push *= Math.pow(0.04, dt);                  // push fades within about a second
             offset = ((offset % half) + half) % half;    // wrap for a seamless loop
