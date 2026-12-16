@@ -953,6 +953,7 @@ body.home .about-note-hint {
 }
 body.home .about-note textarea:not(:placeholder-shown) + .about-note-hint { display: none; }
 body.home .about-note textarea:focus + .about-note-hint .about-note-caret { display: none; }
+body.home .about-note:focus-within .about-note-caret { display: none; }   /* stops blinking once you click the email box too */
 body.home .about-note-caret {
     display: inline-block;
     width: 2px;
