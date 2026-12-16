@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About — Jeanie Yu</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="home.css?v=7">
     <link rel="icon" href="projects/star.png" type="image/x-icon"/>
 </head>
 
@@ -83,7 +83,10 @@
         </div>
 
         <!-- "Leave me a note!" — emails the note to Jeanie (subject: New Message from Portfolio Website) -->
-        <form class="about-note" autocomplete="off">
+        <form class="about-note" autocomplete="off" novalidate>
+            <label class="about-note-email">
+                <input type="email" name="email" required placeholder="Your email" aria-label="Your email" autocomplete="email">
+            </label>
             <label class="about-note-box">
                 <textarea name="note" rows="3" placeholder=" " aria-label="Leave me a note!"></textarea>
                 <span class="about-note-hint" aria-hidden="true">Leave me a note!<span class="about-note-caret"></span></span>
@@ -127,7 +130,7 @@
     <script src="script.js"></script>
     <script src="rules.js"></script>
     <script src="fish-hello.js"></script>
-    <script src="travel.js"></script>
+    <script src="travel.js?v=2"></script>
     <script src="autoplay.js"></script>
     <script>
     /* "Leave me a note!": sends the note straight to Jeanie's inbox (via FormSubmit, no account needed) */
